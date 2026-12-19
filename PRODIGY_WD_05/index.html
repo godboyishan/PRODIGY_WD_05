@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Pulse | PRODIGY_WD_05</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-clear">
+  <!-- Ambient Background Layers -->
+  <div class="sky-layer"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="particles" id="particles"></div>
+
+  <main class="app-shell">
+    <!-- Top Bar: Search + Geolocation + Unit Toggle -->
+    <header class="top-bar">
+      <form class="search-bar" id="searchForm">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city (e.g., Mumbai, Tokyo, London)..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="geoBtn" title="Use my current location" aria-label="Use current location">
+          📍
+        </button>
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit-btn active" data-unit="C">°C</button>
+          <button type="button" class="unit-btn" data-unit="F">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick City Pills -->
+    <div class="quick-cities" aria-label="Quick city shortcuts">
+      <button type="button" class="city-pill" data-city="Mumbai">Mumbai</button>
+      <button type="button" class="city-pill" data-city="Delhi">Delhi</button>
+      <button type="button" class="city-pill" data-city="London">London</button>
+      <button type="button" class="city-pill" data-city="Tokyo">Tokyo</button>
+      <button type="button" class="city-pill" data-city="New York">New York</button>
+    </div>
+
+    <!-- Status / Error -->
+    <div class="status" id="statusMsg"></div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard hidden" id="weatherCard">
+      <!-- Current Weather Hero -->
+      <section class="card hero-card">
+        <div class="hero-left">
+          <div class="location-badge">
+            <h1 id="cityName">Mumbai</h1>
+            <span class="country-tag" id="countryName">India</span>
+          </div>
+          <p class="local-time" id="localTime">--</p>
+          <div class="temp-block">
+            <span class="temperature" id="temperature">--°</span>
+            <div class="temp-meta">
+              <span class="condition" id="conditionText">--</span>
+              <span class="hi-lo" id="hiLo">H: --°  L: --°</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="weather-icon" id="weatherIcon">☀️</div>
+          <p class="feels-like">Feels like <strong id="feelsLike">--°</strong></p>
+        </div>
+      </section>
+
+      <!-- Metrics Grid -->
+      <section class="metrics-grid">
+        <div class="card metric-card">
+          <span class="metric-label">Humidity</span>
+          <strong class="metric-value" id="humidity">--%</strong>
+          <div class="mini-bar"><div class="mini-fill" id="humidityBar"></div></div>
+        </div>
+        <div class="card metric-card">
+          <span class="metric-label">Wind Speed</span>
+          <strong class="metric-value" id="windSpeed">-- km/h</strong>
+          <span class="metric-sub" id="windDir">Direction: --</span>
+        </div>
+        <div class="card metric-card">
+          <span class="metric-label">UV Index</span>
+          <strong class="metric-value" id="uvIndex">--</strong>
+          <span class="metric-sub" id="uvLabel">--</span>
+        </div>
+        <div class="card metric-card">
+          <span class="metric-label">Pressure</span>
+          <strong class="metric-value" id="pressure">-- hPa</strong>
+          <span class="metric-sub" id="precipChance">Rain: --%</span>
+        </div>
+      </section>
+
+      <!-- Hourly Forecast Strip -->
+      <section class="card forecast-card">
+        <div class="section-head">
+          <h2>Next 12 Hours</h2>
+          <span class="sun-times" id="sunTimes">🌅 -- &nbsp; 🌇 --</span>
+        </div>
+        <div class="hourly-strip" id="hourlyStrip"></div>
+      </section>
+
+      <!-- 5-Day Forecast -->
+      <section class="card forecast-card">
+        <div class="section-head">
+          <h2>5-Day Forecast</h2>
+        </div>
+        <div class="daily-list" id="dailyList"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
